@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #111820;
+            --sidebar: #17232f;
+            --card: #1d2b38;
+            --border: #304150;
+            --primary: #60a5fa;
+            --text: #f1f5f9;
+            --muted: #9eacba;
+            --green: #4ade80;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 28px 18px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0 0 40px 8px;
+        }
+
+        .menu-title {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 25px 10px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 12px;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            color: #cbd5e1;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #263b50;
+            color: var(--primary);
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .muted {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: #315578;
+            color: white;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .welcome {
+            margin: 28px 0;
+            padding: 28px;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #1d4263, #1c2c43);
+            border: 1px solid #35536f;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d3e4f5;
+            line-height: 1.7;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 30px 0 18px;
+        }
+
+        .section-heading h2 {
+            font-size: 21px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 23px;
+        }
+
+        .stat-icon {
+            font-size: 25px;
+            margin-bottom: 17px;
+        }
+
+        .stat-number {
+            font-size: 29px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .event-card {
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .event-banner {
+            height: 125px;
+            display: grid;
+            place-items: center;
+            font-size: 43px;
+        }
+
+        .tech {
+            background: linear-gradient(120deg, #17466a, #3069a0);
+        }
+
+        .music {
+            background: linear-gradient(120deg, #57326c, #9b579c);
+        }
+
+        .sports {
+            background: linear-gradient(120deg, #18564d, #319b78);
+        }
+
+        .event-content {
+            padding: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #253e55;
+            color: #93c5fd;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .event-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .event-content p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #102033;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #93c5fd;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: #263b50;
+        }
+
+        .registered-list {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+        }
+
+        .registered-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .registered-item:last-child {
+            border-bottom: none;
+        }
+
+        .registered-item h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .status {
+            color: var(--green);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        footer {
+            color: var(--muted);
+            text-align: center;
+            padding: 30px 10px 10px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 205px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .logo {
+                margin: 0 0 15px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                gap: 7px;
+                flex-wrap: wrap;
+            }
+
+            .nav-link {
+                padding: 10px;
+                margin: 0;
+                font-size: 13px;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+
+            .welcome {
+                padding: 22px;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .registered-item {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">CampusSphere</div>
+
+        <p class="menu-title">STUDENT MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#events" class="nav-link">✦ Explore Events</a>
+            <a href="#registered" class="nav-link">✓ My Registrations</a>
+            <a href="#profile" class="nav-link">♙ My Profile</a>
+            <a href="events.html" class="nav-link">⌕ All Events</a>
+            <a href="index.html" class="nav-link">⌂ Home Page</a>
+            <a href="login.html" class="nav-link">⇥ Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Student Dashboard</h1>
+                <p class="muted">Manage your campus activities in one place.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="avatar">S</div>
+                <div>
+                    <strong id="studentName">Student</strong>
+                    <p class="muted" style="font-size:13px;">Student Account</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2 id="welcomeTitle">Welcome to CampusSphere! 👋</h2>
+            <p>
+                Discover exciting campus events, explore your interests,
+                and keep track of your event registrations.
+            </p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <p class="stat-label">Available Events</p>
+                <div class="stat-number" id="availableCount">6</div>
+                <p class="muted">Events to explore</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <p class="stat-label">My Registrations</p>
+                <div class="stat-number" id="registeredCount">0</div>
+                <p class="muted">Events you have joined</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <p class="stat-label">Upcoming Events</p>
+                <div class="stat-number" id="upcomingCount">6</div>
+                <p class="muted">Coming up on campus</p>
+            </div>
+        </section>
+
+        <section id="events">
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Campus Events</h2>
+                    <p class="muted">Find something exciting to participate in.</p>
+                </div>
+                <a href="events.html" class="btn">View All Events →</a>
+            </div>
+
+            <div class="event-grid">
+
+                <article class="event-card">
+                    <div class="event-banner tech">💻</div>
+                    <div class="event-content">
+                        <span class="tag">Technical</span>
+                        <h3>TechNova Hackathon</h3>
+                        <p>Build innovative solutions, solve challenges, and collaborate with fellow students.</p>
+                        <div class="event-footer">
+                            <span class="muted">📅 Date to be announced</span>
+                            <a href="events-detail.html?id=1" class="btn btn-outline">Details</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-banner music">🎤</div>
+                    <div class="event-content">
+                        <span class="tag">Cultural</span>
+                        <h3>Rhythm Fest</h3>
+                        <p>Celebrate music, dance, creativity, and the spirit of campus life.</p>
+                        <div class="event-footer">
+                            <span class="muted">📅 Date to be announced</span>
+                            <a href="events-detail.html?id=2" class="btn btn-outline">Details</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-banner sports">🏆</div>
+                    <div class="event-content">
+                        <span class="tag">Sports</span>
+                        <h3>Campus Sports Cup</h3>
+                        <p>Show your teamwork and sportsmanship in exciting campus competitions.</p>
+                        <div class="event-footer">
+                            <span class="muted">📅 Date to be announced</span>
+                            <a href="events-detail.html?id=3" class="btn btn-outline">Details</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-banner tech">🤖</div>
+                    <div class="event-content">
+                        <span class="tag">Workshop</span>
+                        <h3>AI Innovation Workshop</h3>
+                        <p>Explore artificial intelligence and learn about emerging technologies.</p>
+                        <div class="event-footer">
+                            <span class="muted">📅 Date to be announced</span>
+                            <a href="events-detail.html?id=4" class="btn btn-outline">Details</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="registered">
+            <div class="section-heading">
+                <div>
+                    <h2>My Registrations</h2>
+                    <p class="muted">Your event registration status.</p>
+                </div>
+            </div>
+
+            <div class="registered-list" id="registeredList">
+                <div class="empty-state">
+                    <p style="font-size:30px;">📋</p>
+                    <strong>No registrations yet</strong>
+                    <p>Explore events and use Register Now to join an event.</p>
+                    <a href="events.html" class="btn" style="margin-top:14px;">Explore Events</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile">
+            <div class="section-heading">
+                <div>
+                    <h2>My Profile</h2>
+                    <p class="muted">Your student account overview.</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <p class="muted">Full Name</p>
+                <p id="profileName" style="margin:7px 0 18px;">Not connected yet</p>
+
+                <p class="muted">College Roll Number</p>
+                <p id="profileRoll" style="margin:7px 0 18px;">Not connected yet</p>
+
+                <p class="muted">Account Type</p>
+                <p style="margin-top:7px;">Student</p>
+
+                <p class="muted" style="margin-top:18px;">
+                    Note: Profile details will be connected to your saved account
+                    when the PHP/MySQL backend is added.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            © <span id="currentYear"></span> CampusSphere. All rights reserved.
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    const navLinks = document.querySelectorAll(".nav-link[href^='#']");
+
+    navLinks.forEach(function(link) {
+        link.addEventListener("click", function() {
+            navLinks.forEach(function(item) {
+                item.classList.remove("active");
+            });
+
+            link.classList.add("active");
+        });
+    });
+
+    // Demo dashboard: real account data will come from PHP/MySQL later.
+    const savedName = localStorage.getItem("campusSphereStudentName");
+    const savedRoll = localStorage.getItem("campusSphereStudentRoll");
+
+    if (savedName) {
+        document.getElementById("studentName").textContent = savedName;
+        document.getElementById("welcomeTitle").textContent =
+            "Welcome, " + savedName + "! 👋";
+        document.getElementById("profileName").textContent = savedName;
+
+        const firstLetter = savedName.trim().charAt(0).toUpperCase();
+        document.getElementById("avatar").textContent = firstLetter;
+    }
+
+    if (savedRoll) {
+        document.getElementById("profileRoll").textContent = savedRoll;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | CampusSphere</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #101720;
+            color: #E8EDF3;
+        }
+
+        .signup-header {
+            padding: 22px 7%;
+            border-bottom: 1px solid #293744;
+        }
+
+        .logo {
+            color: #F1F5F9;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #8FAAC4;
+        }
+
+        .signup-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            min-height: calc(100vh - 75px);
+        }
+
+        .signup-intro {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 10%;
+            background: linear-gradient(145deg, #29394A, #14202D);
+        }
+
+        .eyebrow {
+            color: #B5C7D9;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .signup-intro h1 {
+            font-size: clamp(32px, 4vw, 49px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .signup-intro p {
+            color: #BCC9D6;
+            line-height: 1.9;
+            font-size: 14px;
+            max-width: 420px;
+        }
+
+        .benefit-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .benefit-list li {
+            margin-bottom: 15px;
+            color: #D5E0EA;
+            font-size: 14px;
+        }
+
+        .signup-form-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 8%;
+            background: #151E28;
+        }
+
+        .signup-card {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .signup-card h2 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            color: #A8B5C3;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #DCE4EC;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #3A4857;
+            border-radius: 8px;
+            background: #1B2733;
+            color: #F1F5F9;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: #8291A0;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #91ABC5;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: #AEBBC8;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .terms input {
+            margin-top: 4px;
+        }
+
+        .terms a,
+        .login-link a {
+            color: #C4D7E9;
+            text-decoration: none;
+        }
+
+        .terms a:hover,
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .signup-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #D6E0EA;
+            color: #172431;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .signup-button:hover {
+            background: #FFFFFF;
+        }
+
+        .signup-message {
+            display: none;
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 7px;
+            background: #263847;
+            color: #D8E7F5;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .login-link {
+            margin-top: 23px;
+            color: #A8B5C3;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 24px;
+            color: #A8B5C3;
+            font-size: 13px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 850px) {
+            .signup-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .signup-intro {
+                padding: 40px 7%;
+            }
+
+            .signup-intro h1 {
+                font-size: 35px;
+            }
+
+            .signup-form-area {
+                padding: 40px 7%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="signup-header">
+        <a href="index.php" class="logo">
+            Campus<span>Sphere</span>
+        </a>
+    </header>
+
+    <main class="signup-layout">
+
+        <section class="signup-intro">
+            <div class="eyebrow">Become a Part of CampusSphere</div>
+
+            <h1>Your Campus Journey Starts Here.</h1>
+
+            <p>
+                Create your student account to explore campus events,
+                discover new interests and participate in college activities.
+            </p>
+
+            <ul class="benefit-list">
+                <li>✓ Discover exciting college events</li>
+                <li>✓ Keep track of your event registrations</li>
+                <li>✓ Stay connected with campus activities</li>
+            </ul>
+        </section>
+
+        <section class="signup-form-area">
+            <div class="signup-card">
+
+                <h2>Create Account</h2>
+
+                <p class="form-subtitle">
+                    Enter your details to get started.
+                </p>
+
+                <form id="signupForm">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Your full name"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentId">College Roll Number</label>
+                            <input
+                                type="text"
+                                id="studentId"
+                                name="studentId"
+                                placeholder="Enter your college roll number"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select your department</option>
+                            <option value="CSE">Computer Science (CSE)</option>
+                            <option value="IT">Information Technology (IT)</option>
+                            <option value="ECE">Electronics (ECE)</option>
+                            <option value="ME">Mechanical Engineering</option>
+                            <option value="CE">Civil Engineering</option>
+                            <option value="EE">Electrical Engineering</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Repeat password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <label class="terms">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span>
+                            I agree to the project demo's
+                            <a href="#terms">terms and conditions</a>.
+                        </span>
+                    </label>
+
+                    <button type="submit" class="signup-button">
+                        Create Student Account
+                    </button>
+
+                    <div
+                        class="signup-message"
+                        id="signupMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </form>
+
+                <p class="login-link">
+                    Already have an account?
+                    <a href="login.html">Login</a>
+                </p>
+
+                <a href="index.php" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+   <script>
+const signupForm = document.getElementById("signupForm");
+const signupMessage = document.getElementById("signupMessage");
+const signupButton = signupForm.querySelector('button[type="submit"]');
+
+signupForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    signupMessage.style.display = "block";
+
+    if (password !== confirmPassword) {
+        signupMessage.textContent =
+            "The passwords do not match. Please try again.";
+        return;
+    }
+
+    signupMessage.textContent = "Creating your account...";
+    signupButton.disabled = true;
+signupButton.textContent = "Creating Account...";
+
+    try {
+        const response = await fetch("signup.php", {
+            method: "POST",
+            body: new FormData(signupForm)
+        });
+
+        const result = await response.json();
+
+        signupMessage.textContent = result.message;
+
+        if (response.ok && result.success) {
+            const fullName =
+                document.getElementById("fullName").value;
+            const studentRoll =
+                document.getElementById("studentId").value;
+
+            // localStorage.setItem("campusSphereStudentName", fullName);
+            // localStorage.setItem("campusSphereStudentRoll", studentRoll);
+
+            setTimeout(function () {
+                window.location.href = "login.html";
+            }, 1000);
+        }
+    } catch (error) {
+        signupMessage.textContent =
+            "Unable to connect. Please open the website through localhost and try again.";
+            signupButton.disabled = false;
+signupButton.textContent = "Create Student Account";
+    }
+});
+</script>
+
+</body>
+</html>

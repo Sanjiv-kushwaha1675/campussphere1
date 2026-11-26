@@ -1,0 +1,25 @@
+
+# Database credentials
+/db.php
+/.env
+/.env.*
+
+# Allow example configuration
+!.env.example
+
+# Test and setup files
+/test.php
+/test_db.php
+/initial-setup.php
+
+# Backup files
+/CampusSphere Backup/
+/CampusSphere Backups/
+*.sql
+*.sql.gz
+*.zip
+
+# Old backup PHP files
+/coordinator backup-dashboard.php
+/events backup.php
+/role-management backup.php

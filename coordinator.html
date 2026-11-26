@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordinator Dashboard | CampusSphere</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #111820;
+            --sidebar: #19232e;
+            --card: #1e2b38;
+            --border: #334352;
+            --primary: #60a5fa;
+            --text: #f1f5f9;
+            --muted: #a0adba;
+            --green: #4ade80;
+            --red: #f87171;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 28px 18px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0 0 35px 8px;
+        }
+
+        .menu-label {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 25px 10px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 12px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            color: #cbd5e1;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #293c4f;
+            color: var(--primary);
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .muted {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .coordinator-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #315578;
+            color: white;
+            font-weight: bold;
+        }
+
+        .welcome {
+            margin: 28px 0;
+            padding: 27px;
+            border: 1px solid #35536f;
+            border-radius: 15px;
+            background: linear-gradient(120deg, #1c3b55, #202b40);
+        }
+
+        .welcome h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #d3e4f5;
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        .stat-icon {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 32px 0 18px;
+        }
+
+        .section-heading h2 {
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #102033;
+            font-weight: bold;
+            padding: 11px 15px;
+        }
+
+        .btn:hover {
+            background: #93c5fd;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: #263b50;
+        }
+
+        .btn-danger {
+            background: #49282d;
+            color: #fecaca;
+            border: 1px solid #7f343b;
+        }
+
+        .btn-danger:hover {
+            background: #673038;
+        }
+
+        .event-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .event-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            overflow: hidden;
+        }
+
+        .event-banner {
+            height: 115px;
+            display: grid;
+            place-items: center;
+            font-size: 40px;
+        }
+
+        .banner-tech {
+            background: linear-gradient(120deg, #17466a, #3069a0);
+        }
+
+        .banner-cultural {
+            background: linear-gradient(120deg, #57326c, #9b579c);
+        }
+
+        .banner-sports {
+            background: linear-gradient(120deg, #18564d, #319b78);
+        }
+
+        .banner-workshop {
+            background: linear-gradient(120deg, #66501d, #b38632);
+        }
+
+        .event-body {
+            padding: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #293f53;
+            color: #93c5fd;
+            border-radius: 20px;
+            padding: 5px 9px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .event-body h3 {
+            margin-bottom: 9px;
+        }
+
+        .event-body p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .event-meta {
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .event-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 17px;
+        }
+
+        .event-actions button {
+            padding: 9px 12px;
+            font-size: 13px;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #131e29;
+            color: var(--text);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .notice {
+            padding: 13px;
+            border-radius: 8px;
+            background: #173b30;
+            border: 1px solid #27664e;
+            color: #bbf7d0;
+            margin-bottom: 18px;
+            display: none;
+            line-height: 1.6;
+        }
+
+        .empty-state {
+            padding: 28px;
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.7;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        th {
+            color: var(--muted);
+            font-weight: normal;
+        }
+
+        .status {
+            color: var(--green);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 25px 0 10px;
+        }
+
+        @media (max-width: 950px) {
+            .sidebar {
+                width: 205px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .logo {
+                margin: 0 0 15px;
+            }
+
+            .menu-label {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 7px;
+            }
+
+            .nav-link {
+                padding: 10px;
+                margin: 0;
+                font-size: 13px;
+            }
+
+            .main {
+                padding: 17px;
+            }
+
+            .event-list,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .topbar h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">CampusSphere</div>
+
+        <p class="menu-label">COORDINATOR PANEL</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#events" class="nav-link">✦ Manage Events</a>
+            <a href="#add-event" class="nav-link">＋ Add Event</a>
+            <a href="#registrations" class="nav-link">✓ Registrations</a>
+            <a href="events.html" class="nav-link">⌕ Public Events</a>
+            <a href="index.html" class="nav-link">⌂ Home Page</a>
+            <a href="login.html" class="nav-link">⇥ Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Coordinator Dashboard</h1>
+                <p class="muted">Manage campus events and monitor registrations.</p>
+            </div>
+
+            <div class="coordinator-profile">
+                <div class="avatar">C</div>
+                <div>
+                    <strong>Coordinator</strong>
+                    <p class="muted" style="font-size:13px;">Event Management</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome, Coordinator! 👋</h2>
+            <p>
+                Create campus events, update event information,
+                and keep track of student participation.
+            </p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <p class="stat-label">Total Events</p>
+                <div class="stat-number" id="totalEvents">4</div>
+                <p class="muted">Events in this demo</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <p class="stat-label">Published Events</p>
+                <div class="stat-number" id="publishedEvents">4</div>
+                <p class="muted">Visible in this demo</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <p class="stat-label">Registrations</p>
+                <div class="stat-number" id="totalRegistrations">0</div>
+                <p class="muted">Demo registration count</p>
+            </div>
+        </section>
+
+        <section id="add-event">
+            <div class="section-heading">
+                <div>
+                    <h2 id="formHeading">Add a New Event</h2>
+                    <p class="muted">Enter event information below.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="notice" id="formMessage" role="status"></div>
+
+                <form id="eventForm">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="eventName">Event Name</label>
+                            <input
+                                type="text"
+                                id="eventName"
+                                placeholder="Enter event name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventCategory">Category</label>
+                            <select id="eventCategory" required>
+                                <option value="">Select category</option>
+                                <option value="Technical">Technical</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Gaming">Gaming</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Music">Music</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventDate">Event Date</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventVenue">Venue</label>
+                            <input
+                                type="text"
+                                id="eventVenue"
+                                placeholder="Enter venue"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventCapacity">Maximum Participants</label>
+                            <input
+                                type="number"
+                                id="eventCapacity"
+                                min="1"
+                                max="100000"
+                                placeholder="Enter participant limit"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventStatus">Event Status</label>
+                            <select id="eventStatus" required>
+                                <option value="Published">Published</option>
+                                <option value="Draft">Draft</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="eventDescription">Event Description</label>
+                            <textarea
+                                id="eventDescription"
+                                placeholder="Describe the event..."
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn" id="submitEvent">
+                            + Create Event
+                        </button>
+
+                        <button type="button" class="btn btn-outline" id="cancelEdit" hidden>
+                            Cancel Edit
+                        </button>
+
+                        <button type="reset" class="btn btn-outline" id="resetForm">
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="events">
+            <div class="section-heading">
+                <div>
+                    <h2>Manage Events</h2>
+                    <p class="muted">Edit or remove events in this browser demo.</p>
+                </div>
+            </div>
+
+            <div class="event-list" id="eventList"></div>
+        </section>
+
+        <section id="registrations">
+            <div class="section-heading">
+                <div>
+                    <h2>Student Registrations</h2>
+                    <p class="muted">Registration overview for the demo.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Participants Limit</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registrationTable"></tbody>
+                    </table>
+                </div>
+
+                <p class="muted" style="margin-top:15px;font-size:13px;">
+                    Actual student names and registration records will be loaded
+                    from the PHP/MySQL backend later.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            © <span id="currentYear"></span> CampusSphere. Coordinator Demo.
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const starterEvents = [
+        {
+            id: 1,
+            name: "TechNova Hackathon",
+            category: "Technical",
+            date: "",
+            venue: "College Auditorium",
+            capacity: 100,
+            status: "Published",
+            description: "Build innovative solutions and collaborate with fellow students."
+        },
+        {
+            id: 2,
+            name: "Rhythm Fest",
+            category: "Cultural",
+            date: "",
+            venue: "Main Stage",
+            capacity: 250,
+            status: "Published",
+            description: "Celebrate music, dance, creativity, and campus life."
+        },
+        {
+            id: 3,
+            name: "Campus Sports Cup",
+            category: "Sports",
+            date: "",
+            venue: "College Sports Ground",
+            capacity: 200,
+            status: "Published",
+            description: "Show teamwork and sportsmanship in campus competitions."
+        },
+        {
+            id: 4,
+            name: "AI Innovation Workshop",
+            category: "Workshop",
+            date: "",
+            venue: "Computer Lab",
+            capacity: 60,
+            status: "Published",
+            description: "Explore artificial intelligence and emerging technologies."
+        }
+    ];
+
+    const storageKey = "campusSphereCoordinatorEvents";
+
+    let events = starterEvents.map(function(event) {
+        return { ...event };
+    });
+
+    try {
+        const savedEvents = localStorage.getItem(storageKey);
+
+        if (savedEvents) {
+            const parsedEvents = JSON.parse(savedEvents);
+
+            if (Array.isArray(parsedEvents)) {
+                events = parsedEvents;
+            }
+        }
+    } catch (error) {
+        console.error("Could not load demo events:", error);
+    }
+
+    let editingId = null;
+
+    const eventForm = document.getElementById("eventForm");
+    const eventList = document.getElementById("eventList");
+    const formMessage = document.getElementById("formMessage");
+    const submitEvent = document.getElementById("submitEvent");
+    const cancelEdit = document.getElementById("cancelEdit");
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    function saveEvents() {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(events));
+            return true;
+        } catch (error) {
+            alert("Events could not be saved in this browser.");
+            return false;
+        }
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(character) {
+            const replacements = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return replacements[character];
+        });
+    }
+
+    function formatDate(date) {
+        if (!date) {
+            return "Date to be announced";
+        }
+
+        const parts = date.split("-");
+        return parts[2] + "-" + parts[1] + "-" + parts[0];
+    }
+
+    function getBannerClass(category) {
+        const value = category.toLowerCase();
+
+        if (value === "technical") return "banner-tech";
+        if (value === "cultural" || value === "music") return "banner-cultural";
+        if (value === "sports") return "banner-sports";
+
+        return "banner-workshop";
+    }
+
+    function getEventIcon(category) {
+        const icons = {
+            Technical: "💻",
+            Cultural: "🎤",
+            Sports: "🏆",
+            Gaming: "🎮",
+            Workshop: "🤖",
+            Music: "🎵",
+            Other: "🎉"
+        };
+
+        return icons[category] || "🎉";
+    }
+
+    function renderEvents() {
+        eventList.innerHTML = "";
+
+        if (events.length === 0) {
+            eventList.innerHTML =
+                '<div class="empty-state" style="grid-column:1/-1;">' +
+                '<h3>No events available</h3>' +
+                '<p>Create your first event using the form above.</p>' +
+                '</div>';
+        }
+
+        events.forEach(function(event) {
+            const article = document.createElement("article");
+            article.className = "event-card";
+
+            article.innerHTML = `
+                <div class="event-banner ${getBannerClass(event.category)}">
+                    ${getEventIcon(event.category)}
+                </div>
+
+                <div class="event-body">
+                    <span class="tag">${escapeHTML(event.category)}</span>
+                    <h3>${escapeHTML(event.name)}</h3>
+                    <p>${escapeHTML(event.description)}</p>
+
+                    <div class="event-meta">
+                        📅 ${escapeHTML(formatDate(event.date))}<br>
+                        📍 ${escapeHTML(event.venue)}<br>
+                        👥 Limit: ${escapeHTML(event.capacity)} participants<br>
+                        Status: <span class="status">${escapeHTML(event.status)}</span>
+                    </div>
+
+                    <div class="event-actions">
+                        <button type="button" class="btn btn-outline" data-action="edit" data-id="${event.id}">
+                            Edit
+                        </button>
+
+                        <button type="button" class="btn btn-danger" data-action="delete" data-id="${event.id}">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            eventList.appendChild(article);
+        });
+
+        updateStatistics();
+        renderRegistrationTable();
+    }
+
+    function updateStatistics() {
+        document.getElementById("totalEvents").textContent = events.length;
+
+        const published = events.filter(function(event) {
+            return event.status === "Published";
+        }).length;
+
+        document.getElementById("publishedEvents").textContent = published;
+
+        // Real registration totals will be loaded from the backend.
+        document.getElementById("totalRegistrations").textContent = "0";
+    }
+
+    function renderRegistrationTable() {
+    const table = document.getElementById("registrationTable");
+    table.innerHTML = "";
+
+    let registrations = [];
+
+    try {
+        registrations = JSON.parse(
+            localStorage.getItem("campusSphereDemoRegistrations") || "[]"
+        );
+
+        if (!Array.isArray(registrations)) {
+            registrations = [];
+        }
+    } catch (error) {
+        registrations = [];
+    }
+
+    const totalElement = document.getElementById("totalRegistrations");
+
+    if (totalElement) {
+        totalElement.textContent = registrations.length;
+    }
+
+    const tableHead = document.querySelector("#registrationTable")
+       .closest("table")
+       .querySelector("thread tr");
+
+    if (tableHead) {
+        tableHead.innerHTML = `
+            <th>Student Name</th>
+            <th>Student Roll Number</th>
+            <th>Event</th>
+            <th>Student Email</th>
+            <th>Status</th>
+        `;
+    }
+
+    if (registrations.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="5">No student registrations yet.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    registrations.forEach(function(registration) {
+        const row = document.createElement("tr");
+
+        const values = [
+            registration.studentName,
+            registration.rollNumber,
+            registration.eventName,
+            registration.email,
+            registration.status || "Registered"
+        ];
+
+        values.forEach(function(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value || "-";
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+}
+
+    function showMessage(message) {
+        formMessage.textContent = message;
+        formMessage.style.display = "block";
+    }
+
+    function clearMessage() {
+        formMessage.textContent = "";
+        formMessage.style.display = "none";
+    }
+
+    function resetEventForm() {
+        eventForm.reset();
+        editingId = null;
+
+        document.getElementById("formHeading").textContent = "Add a New Event";
+        submitEvent.textContent = "+ Create Event";
+        cancelEdit.hidden = true;
+
+        clearMessage();
+    }
+
+    eventForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const eventData = {
+            name: document.getElementById("eventName").value.trim(),
+            category: document.getElementById("eventCategory").value,
+            date: document.getElementById("eventDate").value,
+            venue: document.getElementById("eventVenue").value.trim(),
+            capacity: Number(document.getElementById("eventCapacity").value),
+            status: document.getElementById("eventStatus").value,
+            description: document.getElementById("eventDescription").value.trim()
+        };
+
+        if (
+            !eventData.name ||
+            !eventData.category ||
+            !eventData.date ||
+            !eventData.venue ||
+            !eventData.description ||
+            !Number.isInteger(eventData.capacity) ||
+            eventData.capacity < 1
+        ) {
+            showMessage("Please fill in all fields correctly.");
+            return;
+        }
+
+        if (editingId !== null) {
+            events = events.map(function(item) {
+                return item.id === editingId
+                    ? { ...eventData, id: editingId }
+                    : item;
+            });
+        } else {
+            const newId = events.reduce(function(maxId, item) {
+                return Math.max(maxId, Number(item.id) || 0);
+            }, 0) + 1;
+
+            events.push({ ...eventData, id: newId });
+        }
+
+        if (!saveEvents()) {
+            return;
+        }
+
+        renderEvents();
+        resetEventForm();
+
+        showMessage("Event saved successfully in this browser demo.");
+
+        document.getElementById("add-event").scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+
+    eventList.addEventListener("click", function(event) {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) {
+            return;
+        }
+
+        const id = Number(button.dataset.id);
+        const action = button.dataset.action;
+        const selectedEvent = events.find(function(item) {
+            return item.id === id;
+        });
+
+        if (!selectedEvent) {
+            return;
+        }
+
+        if (action === "edit") {
+            editingId = id;
+
+            document.getElementById("eventName").value = selectedEvent.name;
+            document.getElementById("eventCategory").value = selectedEvent.category;
+            document.getElementById("eventDate").value = selectedEvent.date;
+            document.getElementById("eventVenue").value = selectedEvent.venue;
+            document.getElementById("eventCapacity").value = selectedEvent.capacity;
+            document.getElementById("eventStatus").value = selectedEvent.status;
+            document.getElementById("eventDescription").value = selectedEvent.description;
+
+            document.getElementById("formHeading").textContent = "Edit Event";
+            submitEvent.textContent = "Save Changes";
+            cancelEdit.hidden = false;
+
+            clearMessage();
+
+            document.getElementById("add-event").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        if (action === "delete") {
+            const confirmed = confirm(
+                'Are you sure you want to delete "' + selectedEvent.name + '" from this demo?'
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            events = events.filter(function(item) {
+                return item.id !== id;
+            });
+
+            if (!saveEvents()) {
+                return;
+            }
+
+            if (editingId === id) {
+                resetEventForm();
+            }
+
+            renderEvents();
+        }
+    });
+
+    cancelEdit.addEventListener("click", resetEventForm);
+
+    document.getElementById("resetForm").addEventListener("click", function() {
+        editingId = null;
+        document.getElementById("formHeading").textContent = "Add a New Event";
+        submitEvent.textContent = "+ Create Event";
+        cancelEdit.hidden = true;
+        clearMessage();
+    });
+
+    document.querySelectorAll(".nav-link[href^='#']").forEach(function(link) {
+        link.addEventListener("click", function() {
+            document.querySelectorAll(".nav-link[href^='#']").forEach(function(item) {
+                item.classList.remove("active");
+            });
+
+            link.classList.add("active");
+        });
+    });
+
+    renderEvents();
+</script>
+
+</body>
+</html>
